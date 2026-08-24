@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "replies": {
+      "title": "Friend Replies",
+      "description": "Messages sent by friends to Hitesh",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderName": { "type": "string" },
+        "friendId": { "type": "string" },
+        "passcodeUsed": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" },
+        "emailSent": { "type": "boolean" }
+      },
+      "required": ["id", "senderName", "passcodeUsed", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "collections": {
+      "replies": {
+        "entity": "replies",
+        "description": "Collection of replies from friends"
+      }
+    }
+  }
+}
