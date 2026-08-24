@@ -12,19 +12,15 @@ import {
   EyeOff,
   X,
   AlertTriangle,
-  Send,
   Edit3,
   Check,
-  MessageCircle,
 } from 'lucide-react';
 import { playCyberBeep, playSuccessChime } from '../utils/audioSynth';
-import { bgMusic } from '../utils/backgroundMusic';
 import { FallingParticles } from './FallingParticles';
 import { HimanshiShayariModal } from './HimanshiShayariModal';
 import { AnjuCelebrationModal } from './AnjuCelebrationModal';
 import { PinkiCelebrationModal } from './PinkiCelebrationModal';
 import { DivyaCelebrationModal } from './DivyaCelebrationModal';
-import { ReplyToHiteshModal } from './ReplyToHiteshModal';
 import confetti from 'canvas-confetti';
 
 interface FriendsDatabaseProps {
@@ -58,19 +54,6 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
   const [showAnjuModal, setShowAnjuModal] = useState(false);
   const [showPinkiModal, setShowPinkiModal] = useState(false);
   const [showDivyaModal, setShowDivyaModal] = useState(false);
-
-  // State for Reply to Hitesh Modal
-  const [showReplyModal, setShowReplyModal] = useState(false);
-  const [replyContext, setReplyContext] = useState<{ name: string; passcode: string; id?: string }>({
-    name: '',
-    passcode: '',
-  });
-
-  const handleOpenReplyModal = (name: string, passcode: string, id?: string) => {
-    playCyberBeep(700, 0.08);
-    setReplyContext({ name, passcode, id });
-    setShowReplyModal(true);
-  };
 
   // Editing message state
   const [isEditingMessage, setIsEditingMessage] = useState(false);
@@ -549,24 +532,6 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
                 </div>
               )}
 
-              {/* PROMINENT "REPLY IS HITESH" BUTTON IN UNLOCKED MODAL */}
-              <div className="mt-6 pt-5 border-t-2 border-pink-500/40 text-center space-y-2">
-                <button
-                  id={`btn-reply-is-hitesh-${viewingFriend.name.toLowerCase()}`}
-                  onClick={() => {
-                    handleOpenReplyModal(viewingFriend.name, viewingFriend.passcode, viewingFriend.id);
-                  }}
-                  className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-rose-500 text-white font-orbitron font-extrabold text-sm sm:text-base tracking-wider flex items-center justify-center gap-3 shadow-[0_0_35px_rgba(6,182,212,0.6)] hover:shadow-[0_0_45px_rgba(244,63,94,0.8)] hover:scale-[1.02] active:scale-[0.98] transition-all border-2 border-cyan-300 animate-pulse cursor-pointer"
-                >
-                  <Send className="w-5 h-5 text-yellow-300 animate-bounce" />
-                  <span>💌 REPLY IS HITESH / REPLY TO HITESH 🚀</span>
-                  <Heart className="w-5 h-5 text-pink-200 fill-pink-200" />
-                </button>
-                <p className="text-[11px] font-mono-tech text-cyan-300">
-                  Password daal kar Hitesh ko apna reply message bhejein (Hitesh ke private Admin Panel par deliver hoga 🚀)
-                </p>
-              </div>
-
             </div>
 
             {/* Bottom Celebration Button */}
@@ -609,15 +574,6 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
       <DivyaCelebrationModal
         isOpen={showDivyaModal}
         onClose={() => setShowDivyaModal(false)}
-      />
-
-      {/* GLOBAL REPLY TO HITESH MODAL */}
-      <ReplyToHiteshModal
-        isOpen={showReplyModal}
-        onClose={() => setShowReplyModal(false)}
-        defaultFriendName={replyContext.name}
-        defaultPasscode={replyContext.passcode}
-        friendId={replyContext.id}
       />
 
     </div>

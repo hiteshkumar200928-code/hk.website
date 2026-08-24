@@ -6,10 +6,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { FriendsDatabase } from './components/FriendsDatabase';
-import { AdminHiteshPanel } from './components/AdminHiteshPanel';
-import { AudioPlayerWidget } from './components/AudioPlayerWidget';
-import { playCyberBeep } from './utils/audioSynth';
-import { Shield } from 'lucide-react';
 
 const FRIENDS_STORAGE_KEY = 'hitesh_cyber_friends_v7_all_heartfelt_notes';
 
@@ -105,10 +101,6 @@ export default function App() {
             onDeleteFriend={handleDeleteFriend}
           />
         )}
-
-        {activeTab === 'admin' && (
-          <AdminHiteshPanel onClose={() => setActiveTab('home')} />
-        )}
       </main>
 
       {/* Futuristic Cyber Footer */}
@@ -124,24 +116,10 @@ export default function App() {
 
           <div className="flex items-center gap-4 text-[11px] text-slate-400">
             <span>GAMER • CREATOR • DEVELOPER • HACKER</span>
-            <button
-              onClick={() => {
-                playCyberBeep(700, 0.08);
-                setActiveTab('admin');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="text-amber-400/90 hover:text-amber-300 flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/40 border border-amber-500/30 transition-all cursor-pointer"
-            >
-              <Shield className="w-3 h-3 text-amber-400" />
-              <span>ADMIN_PORTAL</span>
-            </button>
             <span className="text-emerald-400 font-bold">NEURAL LINK: 99.8%</span>
           </div>
         </div>
       </footer>
-
-      {/* Interactive Background Music Player & Visualizer - Visible strictly on HOME tab only */}
-      {activeTab === 'home' && <AudioPlayerWidget activeTab={activeTab} />}
     </div>
   );
 }

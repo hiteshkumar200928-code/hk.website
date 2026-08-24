@@ -121,19 +121,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, friends
                 {friendsCount}
               </span>
             </button>
-
-            <button
-              id="nav-tab-admin"
-              onClick={() => handleNavClick('admin')}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded text-xs font-semibold tracking-wider font-mono-tech transition-all ${
-                activeTab === 'admin'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.6)]'
-                  : 'text-amber-400/90 hover:text-amber-300 hover:bg-amber-500/10 border border-amber-500/30'
-              }`}
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>04_ADMIN</span>
-            </button>
           </nav>
 
           {/* Right HUD Controls: Status, Live Clock, SFX Toggle */}
@@ -194,17 +181,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, friends
           >
             <Users className="w-3.5 h-3.5" />
             <span>FRIENDS</span>
-          </button>
-          <button
-            onClick={() => handleNavClick('admin')}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded ${
-              activeTab === 'admin'
-                ? 'bg-amber-500 text-slate-950 font-bold'
-                : 'text-amber-400 border border-amber-500/30'
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span>ADMIN</span>
           </button>
         </div>
 

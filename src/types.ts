@@ -55,4 +55,4 @@ export interface FriendReply {
   emailSent?: boolean;
 }
 
-export type ActiveTab = 'home' | 'about' | 'friends' | 'admin';
+export type ActiveTab = 'home' | 'about' | 'friends';
