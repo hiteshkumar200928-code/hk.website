@@ -4,6 +4,7 @@ import himanshiImg from '../assets/images/himanshi.png';
 import divyaImg from '../assets/images/friend_divya_1787386474570.jpg';
 import akashImg from '../assets/images/friend_akash_1787386531762.jpg';
 import anjuImg from '../assets/images/friend_anju_1787386555993.jpg';
+import pjImg from '../assets/images/pj.png';
 
 export const HITESH_INFO = {
   name: 'Hitesh',
@@ -238,6 +239,20 @@ export const INITIAL_FRIENDS: FriendEntry[] = [
     memoryOrNote: 'Peaceful chats, genuine smiles, and a friendship filled with kindness.',
     status: 'AFK',
     dateAdded: '2024-05-20',
+  },
+  {
+    id: 'f6',
+    name: 'Pooja',
+    nickname: 'Supported Sister (PJ)',
+    passcode: 'pooja',
+    image: pjImg,
+    role: 'Supported Sister',
+    friendshipLevel: 100,
+    favoriteGameOrActivity: 'Supportive Chats, Sincere Advice & Good Vibes',
+    secretMessage: 'Pooja tu bahut achhi he meri behen hai! 💖 Vaise to ham jante the hi nahi ek dusre ko jaise 9th par 11th me jane or present day now ham khass hai ye bahut achhi bat he. ✨Are tu to hamesha support me rehti hai or ha ye achhi bat he ki tu puchti he "kya hua?" janne lag jati he or hamehsa merko achhi salha deti hai. 🤗🩺 Or kuch bhi idea kya kya par achaa hai! 👌Or mai to thanks kehna chahunga, thanks pooja merko apna dost or bhai manne ke liye or meri behen banne ke liye. 🙏👦👧Or ab tera sapecal name kya sochu? 🧐 Kuch to rakhna hoga. Cute sister? nahi. Best sister? na ye sab name de diya hu. 🤷‍♂️ Kyu na tera name "Supported Sister"! 🦾👑 Ha to meri supported sister... or na hamehsa na haste rehakar. 😂Ye choti choti bat pe na muh mat fulaya kar, matlab tu sad achhi nhi lagti bilkul bhi kabjhi jaisa mai dekha hu. 🥺❌ Tu hamesha haste huy masti karte hi achhi lagti he aise sad nhi, samjhi na mai kya kehna chahrha hu? 😜🎈To ok or umeed he merko pta hai mai to terko bhulunga nahi or na tu merko. Ha ok supported sister! 😎 Hamari dosti kabhi na tute ok? 🤝♾️Ab isko padhke has dena. 😆 Tu kaisi bhi ho hasna kyuki dekhne ke liye mai to rahunga nahi, par ha is msg ko padhke smile jarur aaygi tere man me mai bass yehi chahta hu. 🥰📸Or ha future me teri favrate bhabhi se milna bhi he tujhe, to usko bhi sadi me dance karvana hai to ok! 💃🕺🥳',
+    memoryOrNote: 'Constant encouragement, honest guidance, always by my side, and smiles all around.',
+    status: 'Online',
+    dateAdded: '2024-06-15',
   },
 ];
 

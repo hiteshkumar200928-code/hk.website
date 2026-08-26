@@ -21,6 +21,7 @@ import { HimanshiShayariModal } from './HimanshiShayariModal';
 import { AnjuCelebrationModal } from './AnjuCelebrationModal';
 import { PinkiCelebrationModal } from './PinkiCelebrationModal';
 import { DivyaCelebrationModal } from './DivyaCelebrationModal';
+import { PoojaCelebrationModal } from './PoojaCelebrationModal';
 import confetti from 'canvas-confetti';
 
 interface FriendsDatabaseProps {
@@ -50,10 +51,11 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
   // State for Himanshi dedicated shayari modal
   const [showHimanshiShayari, setShowHimanshiShayari] = useState(false);
 
-  // State for Anju (Khattacwal), Pinki (BSP), and Divya dedicated celebration modals
+  // State for Anju (Khattacwal), Pinki (BSP), Divya, and Pooja (Supported Sister) dedicated celebration modals
   const [showAnjuModal, setShowAnjuModal] = useState(false);
   const [showPinkiModal, setShowPinkiModal] = useState(false);
   const [showDivyaModal, setShowDivyaModal] = useState(false);
+  const [showPoojaModal, setShowPoojaModal] = useState(false);
 
   // Editing message state
   const [isEditingMessage, setIsEditingMessage] = useState(false);
@@ -96,10 +98,14 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
 
     const cleanInput = enteredPasscode.trim().toLowerCase();
     const cleanExpected = targetFriend.passcode.trim().toLowerCase();
+    const isPoojaValid =
+      (targetFriend.name.toLowerCase().includes('pooja') || targetFriend.id === 'f6') &&
+      (cleanInput === 'pooja' || cleanInput === 'pj');
+    const isMatch = cleanInput === cleanExpected || isPoojaValid;
 
     setTimeout(() => {
       setIsVerifying(false);
-      if (cleanInput === cleanExpected) {
+      if (isMatch) {
         // Success
         playSuccessChime();
         triggerCelebration();
@@ -532,6 +538,24 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
                 </div>
               )}
 
+              {/* Special Button for Pooja (Supported Sister - PJ) */}
+              {(viewingFriend.name.toLowerCase().includes('pooja') || viewingFriend.id === 'f6') && (
+                <div className="mt-5 text-center">
+                  <button
+                    id="btn-pooja-celebration-open"
+                    onClick={() => {
+                      playSuccessChime();
+                      setShowPoojaModal(true);
+                    }}
+                    className="w-full sm:w-auto px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-pink-500 to-amber-400 text-slate-950 font-orbitron font-extrabold text-xs sm:text-sm tracking-wider flex items-center justify-center gap-3 mx-auto hover:from-cyan-300 hover:to-amber-300 transition-all duration-300 shadow-[0_0_35px_rgba(6,182,212,0.75)] border-2 border-cyan-300 animate-bounce cursor-pointer"
+                  >
+                    <span className="text-lg">🦾👑</span>
+                    <span>PLEASE POOJA CLICK THIS ✨</span>
+                    <Sparkles className="w-5 h-5 text-slate-950 animate-spin" />
+                  </button>
+                </div>
+              )}
+
             </div>
 
             {/* Bottom Celebration Button */}
@@ -574,6 +598,12 @@ export const FriendsDatabase: React.FC<FriendsDatabaseProps> = ({
       <DivyaCelebrationModal
         isOpen={showDivyaModal}
         onClose={() => setShowDivyaModal(false)}
+      />
+
+      {/* DEDICATED EXCLUSIVE CELEBRATION MODAL FOR POOJA (SUPPORTED SISTER & PJ) */}
+      <PoojaCelebrationModal
+        isOpen={showPoojaModal}
+        onClose={() => setShowPoojaModal(false)}
       />
 
     </div>

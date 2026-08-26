@@ -7,7 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { FriendsDatabase } from './components/FriendsDatabase';
 
-const FRIENDS_STORAGE_KEY = 'hitesh_cyber_friends_v7_all_heartfelt_notes';
+const FRIENDS_STORAGE_KEY = 'hitesh_cyber_friends_v8_pooja_supported_sister';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
@@ -17,7 +17,12 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].passcode) {
-          return parsed;
+          // Merge any newly added INITIAL_FRIENDS like Pooja (f6) if missing
+          const existingIds = new Set(parsed.map((f: FriendEntry) => f.id || f.name.toLowerCase()));
+          const missing = INITIAL_FRIENDS.filter(
+            (f) => !existingIds.has(f.id) && !existingIds.has(f.name.toLowerCase())
+          );
+          return [...parsed, ...missing];
         }
       }
     } catch {
